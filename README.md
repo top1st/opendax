@@ -260,14 +260,14 @@ git clean -fdx
 rake render:config
 
 # Restart the container you need to reload config
-docker-compose up frontend -Vd
+docker compose up frontend -Vd
 ```
 
 #### Clone the vendors and start
 ```
 source ./bin/set-env.sh
 rake vendor:clone
-docker-compose -f compose/vendor.yaml up -d
+docker compose -f compose/vendor.yaml up -d
 ```
 
 ## Vault management
@@ -292,7 +292,7 @@ docker volume ls | grep vault
 ```
 
 In case there are existing volumes, remove the running Vault container via `docker rm -f *id*` and run `docker volume rm -f *volume name*`
-Afterward, run `docker-compose up -Vd vault` and re-run `rake vault:setup`.
+Afterward, run `docker compose up -Vd vault` and re-run `rake vault:setup`.
 
 #### Vault permission denied
 Usually, this means that one of your Vault tokens has expired.
@@ -303,13 +303,13 @@ To fix the issue:
 3. Restart Vault dependant components:
 
     ```
-    docker-compose up -Vd barong peatio cron_job deposit deposit_coin_address withdraw_coin upstream
+    docker compose up -Vd barong peatio cron_job deposit deposit_coin_address withdraw_coin upstream
 
     # If you are using Finex
-    docker-compose up -Vd finex-engine
+    docker compose up -Vd finex-engine
 
     # If you are using Peatio Matching Engine
-    docker-compose up -Vd matching order_processor trade_executor
+    docker compose up -Vd matching order_processor trade_executor
     ```
 
 ## Terraform Infrastructure as Code Provisioning
@@ -357,7 +357,7 @@ cors:
 Afterwards, apply the config onto your deployment:
 ```
 rake render:config
-docker-compose up -Vd gateway
+docker compose up -Vd gateway
 ```
 
 ## Happy trading with OpenDAX!

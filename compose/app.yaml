@@ -20,7 +20,7 @@ services:
 
   barong:
     restart: always
-    image: "quay.io/openware/barong:2.6.44"
+    image: "quay.io/openware/barong:2.6.48"
     env_file:
       - ../config/barong.env
     volumes:
